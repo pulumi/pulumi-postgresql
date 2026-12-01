@@ -173,6 +173,7 @@ namespace Pulumi.PostgreSql
         public Output<bool?> CreateRole { get; private set; } = null!;
 
         [Output("encrypted")]
+        [Obsolete(@"Rename PostgreSQL role resource attribute ""encrypted"" to ""EncryptedPassword""")]
         public Output<string?> Encrypted { get; private set; } = null!;
 
         /// <summary>
@@ -397,6 +398,7 @@ namespace Pulumi.PostgreSql
         public Input<bool>? CreateRole { get; set; }
 
         [Input("encrypted")]
+        [Obsolete(@"Rename PostgreSQL role resource attribute ""encrypted"" to ""EncryptedPassword""")]
         public Input<string>? Encrypted { get; set; }
 
         /// <summary>
@@ -610,6 +612,7 @@ namespace Pulumi.PostgreSql
         public Input<bool>? CreateRole { get; set; }
 
         [Input("encrypted")]
+        [Obsolete(@"Rename PostgreSQL role resource attribute ""encrypted"" to ""EncryptedPassword""")]
         public Input<string>? Encrypted { get; set; }
 
         /// <summary>

@@ -149,6 +149,7 @@ namespace Pulumi.PostgreSql
         /// policy block supports fields documented below.
         /// </summary>
         [Output("policies")]
+        [Obsolete(@"Use postgresql.Grant resource instead (with object_type=""schema"")")]
         public Output<ImmutableArray<Outputs.SchemaPolicy>> Policies { get; private set; } = null!;
 
 

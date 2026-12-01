@@ -200,6 +200,7 @@ namespace Pulumi.PostgreSql
         }
 
         private static readonly __Value<string?> _sslMode = new __Value<string?>(() => __config.Get("sslMode"));
+        [Obsolete(@"Rename PostgreSQL provider `SslMode` attribute to `Sslmode`")]
         public static string? SslMode
         {
             get => _sslMode.Get();
