@@ -12,7 +12,7 @@ The Postgresql provider is available as a package in all Pulumi languages:
 * JavaScript/TypeScript: [`@pulumi/postgresql`](https://www.npmjs.com/package/@pulumi/postgresql)
 * Python: [`pulumi-postgresql`](https://pypi.org/project/pulumi-postgresql/)
 * Go: [`github.com/pulumi/pulumi-postgresql/sdk/v3/go/postgresql`](https://github.com/pulumi/pulumi-postgresql)
-* .NET: [`Pulumi.Postgresql`](https://www.nuget.org/packages/Pulumi.Postgresql)
+* .NET: [`Pulumi.PostgreSql`](https://www.nuget.org/packages/Pulumi.PostgreSql)
 * Java: [`com.pulumi/postgresql`](https://central.sonatype.com/artifact/com.pulumi/postgresql)
 
 ## Overview
@@ -22,48 +22,27 @@ The PostgreSQL provider gives the ability to deploy and configure resources in a
 Use the navigation to the left to read about the available resources.
 ## Usage
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    postgresql:connectTimeout:
-        value: 15
-    postgresql:database:
-        value: postgres
-    postgresql:host:
-        value: postgres_server_ip
-    postgresql:password:
-        value: postgres_password
-    postgresql:port:
-        value: 5432
-    postgresql:sslmode:
-        value: require
-    postgresql:username:
-        value: postgres_user
-
+```bash
+pulumi config set postgresql:host postgres_server_ip
+pulumi config set postgresql:port 5432
+pulumi config set postgresql:database postgres
+pulumi config set postgresql:username postgres_user
+pulumi config set --secret postgresql:password postgres_password
+pulumi config set postgresql:sslmode require
+pulumi config set postgresql:connectTimeout 15
 ```
 
 An SSL client certificate can be configured using the `clientcert` sub-resource.
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    postgresql:database:
-        value: postgres
-    postgresql:host:
-        value: postgres_server_ip
-    postgresql:password:
-        value: postgres_password
-    postgresql:port:
-        value: 5432
-    postgresql:sslmode:
-        value: require
-    postgresql:username:
-        value: postgres_user
-
+```bash
+pulumi config set postgresql:host postgres_server_ip
+pulumi config set postgresql:port 5432
+pulumi config set postgresql:database postgres
+pulumi config set postgresql:username postgres_user
+pulumi config set --secret postgresql:password postgres_password
+pulumi config set postgresql:sslmode require
+pulumi config set --path 'postgresql:clientcert.cert' /path/to/public-certificate.pem
+pulumi config set --path 'postgresql:clientcert.key' /path/to/private-key.pem
 ```
 
 Configuring multiple servers can be done by specifying the alias option.
@@ -286,24 +265,13 @@ By default, the provider uses the [lib/pq](https://pkg.go.dev/github.com/lib/pq)
 To enable GoCloud based connections to AWS RDS instances, set `scheme` to `awspostgres` and `host` to the RDS database's endpoint value.
 (e.g.: `instance.xxxxxx.region.rds.amazonaws.com`)
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    postgresql:host:
-        value: test-instance.cvvrsv6scpgd.eu-central-1.rds.amazonaws.com
-    postgresql:password:
-        value: test1234
-    postgresql:port:
-        value: 5432
-    postgresql:scheme:
-        value: awspostgres
-    postgresql:superuser:
-        value: false
-    postgresql:username:
-        value: postgres
-
+```bash
+pulumi config set postgresql:scheme awspostgres
+pulumi config set postgresql:host test-instance.cvvrsv6scpgd.eu-central-1.rds.amazonaws.com
+pulumi config set postgresql:username postgres
+pulumi config set postgresql:port 5432
+pulumi config set --secret postgresql:password test1234
+pulumi config set postgresql:superuser false
 ```
 ### GCP
 
@@ -317,24 +285,13 @@ In addition, the provider supports service account impersonation with the `gcpIa
 - The IAM database user has sufficient permissions to connect to the database, e.g., `roles/cloudsql.instanceUser`
 - The principal (IAM user or IAM service account) behind the `GOOGLE_APPLICATION_CREDENTIALS` has sufficient permissions to impersonate the provided service account. Learn more from [roles for service account authentication](https://cloud.google.com/iam/docs/service-account-permissions).
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    postgresql:gcpIamImpersonateServiceAccount:
-        value: service_account_id@$project_id.iam.gserviceaccount.com
-    postgresql:host:
-        value: test-project/europe-west3/test-instance
-    postgresql:port:
-        value: 5432
-    postgresql:scheme:
-        value: gcppostgres
-    postgresql:superuser:
-        value: false
-    postgresql:username:
-        value: service_account_id@$project_id.iam
-
+```bash
+pulumi config set postgresql:scheme gcppostgres
+pulumi config set postgresql:host test-project/europe-west3/test-instance
+pulumi config set postgresql:port 5432
+pulumi config set postgresql:username 'service_account_id@$project_id.iam'
+pulumi config set postgresql:gcpIamImpersonateServiceAccount 'service_account_id@$project_id.iam.gserviceaccount.com'
+pulumi config set postgresql:superuser false
 ```
 
 See also:
@@ -349,46 +306,26 @@ See also:
 
 ---
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    postgresql:host:
-        value: test-project/europe-west3/test-instance
-    postgresql:password:
-        value: test1234
-    postgresql:port:
-        value: 5432
-    postgresql:scheme:
-        value: gcppostgres
-    postgresql:superuser:
-        value: false
-    postgresql:username:
-        value: postgres
-
+```bash
+pulumi config set postgresql:scheme gcppostgres
+pulumi config set postgresql:host test-project/europe-west3/test-instance
+pulumi config set postgresql:username postgres
+pulumi config set postgresql:port 5432
+pulumi config set --secret postgresql:password test1234
+pulumi config set postgresql:superuser false
 ```
 
 Example with GCP resources:
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    postgresql:host:
-        value: 'TODO: google_sql_database_instance.test.connection_name'
-    postgresql:password:
-        value: 'TODO: google_sql_user.postgres.password'
-    postgresql:scheme:
-        value: gcppostgres
-    postgresql:username:
-        value: 'TODO: google_sql_user.postgres.name'
-
+```bash
+pulumi config set postgresql:scheme gcppostgres
+pulumi config set postgresql:host <value>
+pulumi config set postgresql:username <value>
+pulumi config set --secret postgresql:password <value>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as gcp from "@pulumi/gcp";
@@ -414,22 +351,6 @@ const testDb = new postgresql.Database("test_db", {name: "test_db"});
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    postgresql:host:
-        value: 'TODO: google_sql_database_instance.test.connection_name'
-    postgresql:password:
-        value: 'TODO: google_sql_user.postgres.password'
-    postgresql:scheme:
-        value: gcppostgres
-    postgresql:username:
-        value: 'TODO: google_sql_user.postgres.name'
-
-```
-
 ```python
 import pulumi
 import pulumi_gcp as gcp
@@ -453,22 +374,6 @@ test_db = postgresql.Database("test_db", name="test_db")
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    postgresql:host:
-        value: 'TODO: google_sql_database_instance.test.connection_name'
-    postgresql:password:
-        value: 'TODO: google_sql_user.postgres.password'
-    postgresql:scheme:
-        value: gcppostgres
-    postgresql:username:
-        value: 'TODO: google_sql_user.postgres.name'
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -509,22 +414,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    postgresql:host:
-        value: 'TODO: google_sql_database_instance.test.connection_name'
-    postgresql:password:
-        value: 'TODO: google_sql_user.postgres.password'
-    postgresql:scheme:
-        value: gcppostgres
-    postgresql:username:
-        value: 'TODO: google_sql_user.postgres.name'
-
-```
-
 ```go
 package main
 
@@ -571,22 +460,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    postgresql:host:
-        value: 'TODO: google_sql_database_instance.test.connection_name'
-    postgresql:password:
-        value: 'TODO: google_sql_user.postgres.password'
-    postgresql:scheme:
-        value: gcppostgres
-    postgresql:username:
-        value: 'TODO: google_sql_user.postgres.name'
-
-```
-
-```yaml
 resources:
   test:
     type: gcp:sql:DatabaseInstance
@@ -613,22 +486,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    postgresql:host:
-        value: 'TODO: google_sql_database_instance.test.connection_name'
-    postgresql:password:
-        value: 'TODO: google_sql_user.postgres.password'
-    postgresql:scheme:
-        value: gcppostgres
-    postgresql:username:
-        value: 'TODO: google_sql_user.postgres.name'
-
-```
-
 ```java
 package generated_program;
 
@@ -729,30 +586,18 @@ resource "postgresql_database" "test_db" {
 
 To enable [passwordless authentication](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-configure-sign-in-azure-ad-authentication) with MS Azure set `azureIdentityAuth` to `true` and provide `azureTenantId`
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    postgresql:azureIdentityAuth:
-        value: true
-    postgresql:azureTenantId:
-        value: 'TODO: data.azurerm_client_config.current.tenant_id'
-    postgresql:database:
-        value: postgres
-    postgresql:host:
-        value: 'TODO: azurerm_postgresql_flexible_server.pgsql.fqdn'
-    postgresql:port:
-        value: 5432
-    postgresql:sslmode:
-        value: require
-    postgresql:username:
-        value: 'TODO: azurerm_postgresql_flexible_server_active_directory_administrator.administrators.principal_name'
-
+```bash
+pulumi config set postgresql:host <value>
+pulumi config set postgresql:port 5432
+pulumi config set postgresql:database postgres
+pulumi config set postgresql:username <value>
+pulumi config set postgresql:sslmode require
+pulumi config set postgresql:azureIdentityAuth true
+pulumi config set postgresql:azureTenantId <value>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as azure from "@pulumi/azure";
@@ -777,28 +622,6 @@ const administrators = new azure.postgresql.FlexibleServerActiveDirectoryAdminis
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    postgresql:azureIdentityAuth:
-        value: true
-    postgresql:azureTenantId:
-        value: 'TODO: data.azurerm_client_config.current.tenant_id'
-    postgresql:database:
-        value: postgres
-    postgresql:host:
-        value: 'TODO: azurerm_postgresql_flexible_server.pgsql.fqdn'
-    postgresql:port:
-        value: 5432
-    postgresql:sslmode:
-        value: require
-    postgresql:username:
-        value: 'TODO: azurerm_postgresql_flexible_server_active_directory_administrator.administrators.principal_name'
-
-```
-
 ```python
 import pulumi
 import pulumi_azure as azure
@@ -822,28 +645,6 @@ administrators = azure.postgresql.FlexibleServerActiveDirectoryAdministrator("ad
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    postgresql:azureIdentityAuth:
-        value: true
-    postgresql:azureTenantId:
-        value: 'TODO: data.azurerm_client_config.current.tenant_id'
-    postgresql:database:
-        value: postgres
-    postgresql:host:
-        value: 'TODO: azurerm_postgresql_flexible_server.pgsql.fqdn'
-    postgresql:port:
-        value: 5432
-    postgresql:sslmode:
-        value: require
-    postgresql:username:
-        value: 'TODO: azurerm_postgresql_flexible_server_active_directory_administrator.administrators.principal_name'
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -882,28 +683,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    postgresql:azureIdentityAuth:
-        value: true
-    postgresql:azureTenantId:
-        value: 'TODO: data.azurerm_client_config.current.tenant_id'
-    postgresql:database:
-        value: postgres
-    postgresql:host:
-        value: 'TODO: azurerm_postgresql_flexible_server.pgsql.fqdn'
-    postgresql:port:
-        value: 5432
-    postgresql:sslmode:
-        value: require
-    postgresql:username:
-        value: 'TODO: azurerm_postgresql_flexible_server_active_directory_administrator.administrators.principal_name'
-
-```
-
 ```go
 package main
 
@@ -950,28 +729,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    postgresql:azureIdentityAuth:
-        value: true
-    postgresql:azureTenantId:
-        value: 'TODO: data.azurerm_client_config.current.tenant_id'
-    postgresql:database:
-        value: postgres
-    postgresql:host:
-        value: 'TODO: azurerm_postgresql_flexible_server.pgsql.fqdn'
-    postgresql:port:
-        value: 5432
-    postgresql:sslmode:
-        value: require
-    postgresql:username:
-        value: 'TODO: azurerm_postgresql_flexible_server_active_directory_administrator.administrators.principal_name'
-
-```
-
-```yaml
 resources:
   # https://registry.pulumi.io/providers/pulumi/azurerm/latest/docs/resources/postgresql_flexible_server
   pgsql:
@@ -1000,28 +757,6 @@ variables:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    postgresql:azureIdentityAuth:
-        value: true
-    postgresql:azureTenantId:
-        value: 'TODO: data.azurerm_client_config.current.tenant_id'
-    postgresql:database:
-        value: postgres
-    postgresql:host:
-        value: 'TODO: azurerm_postgresql_flexible_server.pgsql.fqdn'
-    postgresql:port:
-        value: 5432
-    postgresql:sslmode:
-        value: require
-    postgresql:username:
-        value: 'TODO: azurerm_postgresql_flexible_server_active_directory_administrator.administrators.principal_name'
-
-```
-
 ```java
 package generated_program;
 

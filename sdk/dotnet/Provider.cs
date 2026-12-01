@@ -82,6 +82,7 @@ namespace Pulumi.PostgreSql
         public Output<string?> Scheme { get; private set; } = null!;
 
         [Output("sslMode")]
+        [Obsolete(@"Rename PostgreSQL provider `SslMode` attribute to `Sslmode`")]
         public Output<string?> SslMode { get; private set; } = null!;
 
         /// <summary>
@@ -250,6 +251,7 @@ namespace Pulumi.PostgreSql
         public Input<string>? Scheme { get; set; }
 
         [Input("sslMode")]
+        [Obsolete(@"Rename PostgreSQL provider `SslMode` attribute to `Sslmode`")]
         public Input<string>? SslMode { get; set; }
 
         /// <summary>
