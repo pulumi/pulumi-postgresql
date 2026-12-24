@@ -164,11 +164,11 @@ def get_schemas(database: Optional[_builtins.str] = None,
         regex_pattern=pulumi.get(__ret__, 'regex_pattern'),
         schemas=pulumi.get(__ret__, 'schemas'))
 def get_schemas_output(database: pulumi.Input[Optional[_builtins.str]] = None,
-                       include_system_schemas: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       like_all_patterns: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       like_any_patterns: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       not_like_all_patterns: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       regex_pattern: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       include_system_schemas: pulumi.Input[Optional[_builtins.bool]] = None,
+                       like_all_patterns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       like_any_patterns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       not_like_all_patterns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       regex_pattern: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchemasResult]:
     """
     The ``get_schemas`` data source retrieves a list of schema names from a specified PostgreSQL database.
